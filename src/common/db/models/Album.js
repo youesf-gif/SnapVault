@@ -8,8 +8,8 @@ const schema = new Schema(
             required: true,
             trim: true,
         },
-        discription: { type: String, trim: true, default: "" },
-        owenerId: {
+        description: { type: String, trim: true, default: "" },
+        ownerId: {
             type: Schema.Types.ObjectId,
             ref: "User",
             required: true,
