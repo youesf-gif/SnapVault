@@ -32,10 +32,15 @@ async function deleteAlbum(albumId, ownerId) {
     return await Album.findOneAndDelete({ _id: albumId, ownerId });
 }
 
+async function deleteAllAlbumByUserId(ownerId) {
+    return await Album.deleteMany({ ownerId });
+}
+
 export default {
     createAlbum,
     getAlbums,
     getAlbumById,
     updateAlbum,
     deleteAlbum,
+    deleteAllAlbumByUserId,
 };

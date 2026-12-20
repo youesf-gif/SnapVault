@@ -21,7 +21,7 @@ async function getAllPhotos(ownerId, albumId, page, limit, search = "") {
     return photos;
 }
 
-async function getAllPhotoByAlbumId(ownerId, albumId) {
+async function getAllPhotosByAlbumId(ownerId, albumId) {
     const photos = await Photo.find({
         uploadedBy: ownerId,
         albumId,
@@ -31,6 +31,17 @@ async function getAllPhotoByAlbumId(ownerId, albumId) {
 
 async function deleteAllPhotoByAlbumId(ownerId, albumId) {
     return await Photo.deleteMany({ uploadedBy: ownerId, albumId });
+}
+
+async function getAllPhotosByUserId(ownerId) {
+    const photos = await Photo.find({
+        uploadedBy: ownerId,
+    }).select("fileId");
+    return photos;
+}
+
+async function deleteAllPhotoByUserId(ownerId) {
+    return await Photo.deleteMany({ uploadedBy: ownerId });
 }
 
 async function getPhotoById(photoId, ownerId) {
@@ -63,6 +74,8 @@ export default {
     getPhotoById,
     updatePhoto,
     deletePhoto,
-    getAllPhotoByAlbumId,
+    getAllPhotosByAlbumId,
     deleteAllPhotoByAlbumId,
+    getAllPhotosByUserId,
+    deleteAllPhotoByUserId,
 };

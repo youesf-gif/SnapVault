@@ -40,7 +40,7 @@ async function deleteAlbum(albumId, ownerId) {
     const album = await albumRepository.getAlbumById(albumId, ownerId);
     if (!album) throw new AppError("Album not found", 404);
 
-    const photos = await photoRepo.getAllPhotoByAlbumId(ownerId, albumId);
+    const photos = await photoRepo.getAllPhotosByAlbumId(ownerId, albumId);
 
     await Promise.all(photos.map((photo) => deleteFile(photo.fileId)));
 

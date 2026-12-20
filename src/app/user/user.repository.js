@@ -16,18 +16,36 @@ async function findUserByEmail(email) {
 }
 
 async function findUserById(id) {
-    return User.findOne({ _id: id, isDeleted: false }).select({
-        password: 0,
-        createdAt: 0,
-        updatedAt: 0,
-        __v: 0,
-    });
+    return User.findOne({ _id: id, isDeleted: false }).select("-password");
+}
+
+async function findUserByIdWithPassword(id) {
+    return User.findOne({ _id: id, isDeleted: false }).select("+password");
 }
 
 async function updateUser(userId, updateData) {
     return User.findOneAndUpdate({ _id: userId }, updateData, {
         new: true,
-    }).select({ password: 0, createdAt: 0, updatedAt: 0, __v: 0 });
+        runValidators: true,
+    }).select("-password");
 }
 
-export default { createUser, findUserByEmail, updateUser, findUserById };
+async function deleteUser(userId) {
+    return User.findOneAndUpdate(
+        { _id: userId },
+        { isDeleted: true, deletedAt: new Date() },
+        {
+            new: true,
+            runValidators: true,
+        },
+    ).select("-password");
+}
+
+export default {
+    createUser,
+    findUserByEmail,
+    updateUser,
+    findUserById,
+    findUserByIdWithPassword,
+    deleteUser,
+};

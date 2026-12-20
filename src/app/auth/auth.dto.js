@@ -9,7 +9,8 @@ const registerDto = zod.object({
         .regex(
             /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
             {
-                error: "Password must be at least 8 characters long and contain at least one lowercase letter, one uppercase letter, one number, and one special character",
+                message:
+                    "Password must be at least 8 characters long and contain at least one lowercase letter, one uppercase letter, one number, and one special character",
             },
         ),
 });
