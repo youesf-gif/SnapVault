@@ -1,5 +1,3 @@
-import { AppError } from "../common/utils/error/error.js";
-
 function validationMiddleware(
     bodySchema,
     querySchema = null,
@@ -7,6 +5,7 @@ function validationMiddleware(
 ) {
     return (req, res, next) => {
         const errors = [];
+
         if (bodySchema) {
             const validationResult = bodySchema.safeParse(req.body);
             if (!validationResult.success) {
@@ -19,6 +18,7 @@ function validationMiddleware(
                 errors.push(...errorMessages);
             } else req.body = validationResult.data;
         }
+
         if (querySchema) {
             const validationResult = querySchema.safeParse(req.query);
             if (!validationResult.success) {
@@ -31,6 +31,7 @@ function validationMiddleware(
                 errors.push(...errorMessages);
             } else req.validatedQuery = validationResult.data;
         }
+
         if (paramsSchema) {
             const validationResult = paramsSchema.safeParse(req.params);
             if (!validationResult.success) {

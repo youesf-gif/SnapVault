@@ -7,6 +7,11 @@ const schema = new Schema(
             trim: true,
             required: true,
         },
+        description: {
+            type: String,
+            trim: true,
+            default: "",
+        },
         url: {
             type: String,
             required: true,
